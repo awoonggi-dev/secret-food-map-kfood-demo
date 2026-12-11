@@ -1,1 +1,1 @@
-Try the interactive K-Food demo: [PASTE YOUR VERCEL URL HERE]\nPublic read-only preview. The purchased template uses your own Google Maps and Firebase accounts.\n
+Try the K-Food demo: [ADD YOUR DEPLOYED DEMO URL]. Preview five favorite Seoul restaurants, search, filter, view menus and indicative prices. Read-only sample; the purchased template uses Google Maps and Firebase.

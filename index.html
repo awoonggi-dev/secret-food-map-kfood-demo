@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Secret Food Map — Seoul K-Food Demo</title>
 <meta name="description" content="Explore Seoul hidden food gems on your own personal food map. Demo of the Secret Food Map Builder."/>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous"/>
+
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#173a2e;background:#f6f8f3}*{box-sizing:border-box}
 body{margin:0}button,input{font:inherit}button{cursor:pointer}a{color:inherit}
@@ -12,9 +12,22 @@ body{margin:0}button,input{font:inherit}button{cursor:pointer}a{color:inherit}
 .columns{display:grid;grid-template-columns:355px minmax(0,1fr);gap:16px;align-items:start}.panel{background:white;border:1px solid #dde9df;border-radius:19px;box-shadow:0 12px 28px #235b3810;overflow:hidden;min-width:0}
 .listpane{height:740px;display:flex;flex-direction:column}.control{padding:20px 16px 14px;border-bottom:1px solid #e8eee7}.control h2{font-size:19px;margin:0 0 14px}.search{width:100%;border:1px solid #dce5da;border-radius:11px;background:#f8faf7;padding:13px;outline-offset:2px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}.filter{border:1px solid #d6e4d7;border-radius:100px;background:#fff;color:#426653;padding:8px 11px;font-size:12px}.filter.active{background:#176a4b;color:#fff}.counter{font-size:12px;color:#768e7c;margin-top:10px}.entries{overflow-y:auto;padding:9px;min-height:0;flex:1}.entry{display:flex;gap:12px;width:100%;text-align:left;padding:14px 11px;border-radius:13px;border:1px solid transparent;background:white;margin:3px 0}.entry:hover,.entry:focus-visible{background:#f1f7ef}.entry.active{border-color:#74c395;background:#ebf7ed}.emoji{flex:0 0 45px;height:45px;border-radius:12px;background:#eff5eb;display:grid;place-items:center;font-size:25px}.entry-content{min-width:0}.entry-title{font-size:14px;font-weight:800;margin:0 0 6px;overflow-wrap:anywhere}.entry-meta{font-size:12px;color:#6c8175;line-height:1.5}.entry-price{font-size:12px;color:#22734d;font-weight:800;margin-top:7px}
 .maphead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}.maphead h2{margin:0;font-size:16px}.maphead p{margin:5px 0 0;color:#7c8b80;font-size:12px}.read-only{font-size:11px;color:#277b54;font-weight:900;white-space:nowrap}
-/* Prevent map tiles from overlapping detail cards and correct flex/grid size calculations. */
-.map-frame{width:100%;height:440px;min-height:440px;position:relative;overflow:hidden;background:#e9efe7;isolation:isolate}.map-frame .leaflet-container{width:100%;height:100%;z-index:0}.leaflet-container img.leaflet-tile{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-control{z-index:800}
-.mapfallback{position:absolute;inset:auto 12px 12px auto;background:#ffffffed;padding:7px 10px;border-radius:8px;font-size:10px;z-index:800;pointer-events:none;color:#466653}
+/* Self-contained map: no Leaflet or third-party stylesheet dependencies. */
+.map-frame{width:100%;height:440px;min-height:440px;position:relative;overflow:hidden;background:#e6eee7;isolation:isolate}
+#map{position:absolute;inset:0;overflow:hidden;contain:layout paint;touch-action:pan-y}
+.map-tile{position:absolute;width:256px;height:256px;display:block;max-width:none;border:0;user-select:none;pointer-events:none}
+.map-grid{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.map-pin{position:absolute;transform:translate(-50%,-100%);width:43px;height:43px;border:3px solid white;background:#176a4b;box-shadow:0 3px 13px #243f3555;border-radius:50%;font-size:21px;display:grid;place-items:center;cursor:pointer;z-index:2;padding:0}
+.map-pin:after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:6px solid transparent;border-top-color:#176a4b}
+.map-pin.active{background:#e69b32;z-index:5;outline:3px solid #ffefce}
+.map-pin.active:after{border-top-color:#e69b32}
+.map-pin:focus-visible{outline:3px solid #194cc1}
+.map-controls{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:4px;z-index:7}
+.map-controls button{width:38px;height:38px;border:1px solid #c5d7c6;background:#fff;color:#174936;border-radius:9px;font-size:20px;box-shadow:0 2px 8px #0002}
+.map-label{position:absolute;left:12px;top:12px;padding:7px 10px;background:#fffc;border-radius:8px;color:#3b654e;font-size:11px;font-weight:700;z-index:3;max-width:65%}
+.map-no-tiles{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#486b54;font-size:12px;padding:25px;line-height:1.5;z-index:0}
+
+.mapfallback{position:absolute;inset:auto 12px 12px auto;background:#ffffffed;padding:7px 10px;border-radius:8px;font-size:10px;z-index:9;pointer-events:none;color:#466653}
 .details{padding:20px 22px 23px;border-top:1px solid #e3ece3;min-height:215px;background:#fff;position:relative;z-index:2}.details h3{font-size:23px;margin:5px 0 7px;line-height:1.25}.details .kind{font-size:12px;color:#298458;font-weight:700}.description{font-size:13px;color:#576e5d;line-height:1.55;margin:0 0 15px}.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}.fact{background:#f3f8f3;border-radius:12px;padding:13px}.fact b{display:block;font-size:10px;letter-spacing:.06em;color:#67836c;margin-bottom:7px;text-transform:uppercase}.fact span{font-size:14px;font-weight:750;overflow-wrap:anywhere}.address{font-size:12px;color:#68816f;margin:10px 0 0}.maplink{display:inline-block;border-radius:10px;background:#e5f4e6;color:#176b49;font-size:12px;font-weight:850;text-decoration:none;padding:11px 13px;margin-top:12px}.map-notice{font-size:11px;color:#8a6d35;margin-top:11px}
 .marker{width:37px;height:37px;border-radius:100px;background:#196c50;box-shadow:0 3px 10px #0005;border:2px solid white;display:grid;place-items:center;font-size:19px}.marker.active{background:#e59336;transform:scale(1.13)}.leaflet-tooltip{font-weight:700}.empty{text-align:center;color:#74877b;padding:25px}.footer{font-size:11px;color:#748578;line-height:1.65;padding:20px 2px}
 @media(max-width:820px){.topbar{padding:13px 15px}.logo{font-size:15px}.buy{font-size:11px;padding:10px}.container{padding:20px 12px}.hero{display:block}.share{margin-top:14px}.columns{display:flex;flex-direction:column}.mappane{order:0;width:100%}.listpane{order:1;height:auto;max-height:550px;width:100%}.entries{max-height:370px}.map-frame{height:355px;min-height:355px}.details{padding:17px;min-height:0}.details h3{font-size:20px}.factgrid{grid-template-columns:1fr 1fr}.maphead{padding:14px}.hero h1{font-size:31px}}
@@ -25,39 +38,58 @@ body{margin:0}button,input{font:inherit}button{cursor:pointer}a{color:inherit}
 <section class="hero"><div><div class="overline">🇰🇷 SOUTH KOREA · SEOUL · JONGNO</div><h1>Build your own map of <span>hidden K-Food gems.</span></h1><p>Save local favorites, discover must-try dishes, and share your map with friends.</p></div><button id="share" class="share">↗ Share this demo</button></section>
 <div class="columns">
 <aside class="panel listpane"><div class="control"><h2>My Seoul Food Spots <small style="font-size:12px;color:#8b9f92">(5)</small></h2><input class="search" id="search" placeholder="Search restaurants or dishes…" aria-label="Search places"/><div class="filters" id="filters"><button class="filter active" data-category="All">All</button><button class="filter" data-category="Korean Cuisine">Korean Food</button><button class="filter" data-category="Korean BBQ">Korean BBQ</button><button class="filter" data-category="Korean-Chinese">Korean-Chinese</button></div><div id="count" class="counter">5 places</div></div><div id="entries" class="entries"></div></aside>
-<section class="panel mappane"><div class="maphead"><div><h2>📍 Jongno-gu, Seoul</h2><p>Choose a restaurant to focus the map and view its details.</p></div><span class="read-only">READ-ONLY</span></div><div class="map-frame"><div id="map"></div><div class="mapfallback">Map © OpenStreetMap contributors</div></div><article class="details" id="details" aria-live="polite"></article></section>
+<section class="panel mappane"><div class="maphead"><div><h2>📍 Jongno-gu, Seoul</h2><p>Choose a restaurant to focus the map and view its details.</p></div><span class="read-only">READ-ONLY</span></div><div class="map-frame"><div id="map" role="region" aria-label="Seoul map with restaurant pins"></div><div class="map-controls" aria-label="Map zoom controls"><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="zoomOut" type="button" aria-label="Zoom out">−</button><button id="resetMap" type="button" aria-label="Show all locations" style="font-size:14px">⌖</button></div><div class="map-label">Jongno, Seoul · select a pin or restaurant</div><div class="mapfallback">Map © OpenStreetMap contributors</div></div><article class="details" id="details" aria-live="polite"></article></section>
 </div><p class="footer">Demo only: read-only public collection. Prices and menus are illustrative and may change. Pins are derived from map locations supplied in the source list when available, not independently verified on site. Exact restaurant location can be checked using the original Google Maps link. This public map is not password-protected. Map tiles © OpenStreetMap contributors.</p>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+
 <script>
 const places=[{"id": "KR-001", "type": "restaurant", "name": "Doenjang gwa Yesul", "city": "Seoul", "area": "Jongno-gu", "category": "Korean Cuisine", "address": "20 Samil-daero 15-gil, Jongno-gu, Seoul, South Korea", "mapsUrl": "https://www.google.com/maps/place/%EB%90%9C%EC%9E%A5%EC%98%88%EC%88%A0%EA%B3%BC%EC%88%A0/data=!4m2!3m1!1s0x357ca2e61ecf57d3:0x97d5298489a97d70?sa=X&ved=1t:242&ictx=111", "description": "Traditional doenjang (soybean paste) set meals in central Seoul.", "menu": "Doenjang set meal", "price": "₩10,000–20,000", "emoji": "🍚", "locationSource": "Address lookup on map load (not pre-verified)"}, {"id": "KR-002", "type": "restaurant", "name": "Baekje Jeongyukjeom", "city": "Seoul", "area": "Jongno-gu", "category": "Korean BBQ", "address": "34 Jong-ro 35-gil, Jongno-gu, Seoul, South Korea", "mapsUrl": "https://www.google.com/maps/place/%EB%B0%B1%EC%A0%9C%EC%A0%95%EC%9C%A1%EC%A0%90/data=!4m8!1m2!2m1!1z67Cx7KCc7KCV7Jyh7KCQ!3m4!1s0x357ca324487b482b:0x33bad72b59c74c82!15sCg_rsLHsoJzsoJXsnKHsoJBaEiIQ67Cx7KCcIOygleycoeygkJIBEWtvcmVhbl9yZXN0YXVyYW504AEA!16s%2Fg%2F1tj87cgj!20s8Q99H2F3%2B2GX?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D", "description": "Korean beef restaurant known for fresh beef and yukhoe (Korean beef tartare).", "menu": "Beef, Yukhoe (Korean beef tartare)", "price": "₩10,000–50,000", "emoji": "🥩", "plusCode": "8Q99H2F3+2GX", "lat": 37.5726437, "lng": 127.0038906, "locationSource": "Google Maps Plus Code in supplied link"}, {"id": "KR-003", "type": "restaurant", "name": "Donghaeru (Jongno)", "city": "Seoul", "area": "Jongno-gu", "category": "Korean-Chinese", "address": "18 Jong-ro 26-gil, Jongno-gu, Seoul, South Korea", "mapsUrl": "https://www.google.com/maps/place/%EB%8F%99%ED%95%B4%EB%A3%A8/data=!3m1!4b1!4m4!3m3!1s0x357ca2e0792d995d:0xe9ee971aabfe251!16s%2Fg%2F1vfw9sbm!20s8Q98HX9V%2BRW4?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D", "description": "A Jongno Chinese-Korean restaurant serving familiar noodle and sweet-and-sour pork dishes.", "menu": "Jajangmyeon, Jjamppong, Tangsuyuk", "price": "₩10,000–20,000", "emoji": "🥢", "plusCode": "8Q98HX9V+RW4", "lat": 37.5695437, "lng": 126.9948594, "locationSource": "Google Maps Plus Code in supplied link"}, {"id": "KR-004", "type": "restaurant", "name": "Jongga Mandu", "city": "Seoul", "area": "Jongno-gu", "category": "Korean Cuisine", "address": "88 Supyo-ro, Jongno-gu, Seoul, South Korea", "mapsUrl": "https://www.google.com/maps/place/%EC%A2%85%EA%B0%80%EB%A7%8C%EB%91%90/data=!3m1!4b1!4m4!3m3!1s0x357ca31908d76a5f:0xa70af9773b14dae6!16s%2Fg%2F11fq8yjd66!20s8Q98HX9Q%2BHVG?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D", "description": "A Korean restaurant specializing in handmade dumplings and hearty dumpling hot pot.", "menu": "Mandu Jeongol (dumpling hot pot), Handmade Mandu", "price": "₩10,000–20,000", "emoji": "🥟", "plusCode": "8Q98HX9Q+HVG", "lat": 37.5689687, "lng": 126.9897344, "locationSource": "Google Maps Plus Code in supplied link"}, {"id": "KR-005", "type": "restaurant", "name": "Jongno Suwonseong", "city": "Seoul", "area": "Jongno-gu", "category": "Korean BBQ", "address": "3 Donui-dong, Jongno-gu, Seoul, South Korea", "mapsUrl": "https://www.google.com/maps/place/%EC%A2%85%EB%A1%9C%EC%88%98%EC%9B%90%EC%84%B1/data=!3m1!4b1!4m4!3m3!1s0x357ca2ddcd0c6f99:0x1fc90ec029a5d622!16s%2Fg%2F11d_8dmp4w!20s8Q98HXFR%2B792?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D", "description": "A Jongno Korean barbecue restaurant specializing in pork galbi.", "menu": "Pork Galbi (marinated pork ribs)", "price": "₩10,000–50,000", "emoji": "🍖", "plusCode": "8Q98HXFR+792", "lat": 37.5731687, "lng": 126.9909219, "locationSource": "Google Maps Plus Code in supplied link"}];
 const byId=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let current=places[1].id,category='All',term='';const markers={};
-let map=null;
-if(window.L){map=L.map('map',{scrollWheelZoom:false,zoomControl:true,preferCanvas:true}).setView([37.5705,126.996],14);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,maxNativeZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-}
+let current=places[1].id,category='All',term='';
 function available(p){return Number.isFinite(p.lat)&&Number.isFinite(p.lng)}
-function iconFor(p){return L.divIcon({className:'',html:`<div class="marker ${p.id===current?'active':''}">${esc(p.emoji)}</div>`,iconSize:[38,38],iconAnchor:[19,19]})}
 function visible(){return places.filter(p=>(category==='All'||p.category===category)&&[p.name,p.category,p.menu,p.address,p.description].join(' ').toLowerCase().includes(term))}
-function showPlace(id){let p=places.find(v=>v.id===id);if(!p)return;current=p.id;
-if(map&&available(p)){map.invalidateSize({pan:false});map.setView([p.lat,p.lng],16,{animate:false})}
-if(map)for(const q of places)if(markers[q.id])markers[q.id].setIcon(iconFor(q));
-byId('details').innerHTML=`<div class="kind">${esc(p.category)} · ${esc(p.area)}, ${esc(p.city)}</div><h3>${esc(p.emoji)} ${esc(p.name)}</h3><p class="description">${esc(p.description)}</p><div class="factgrid"><div class="fact"><b>🍽️ Signature dishes</b><span>${esc(p.menu)}</span></div><div class="fact"><b>💰 Typical price range</b><span>${esc(p.price)}</span></div></div><div class="address"><b>Address:</b> ${esc(p.address)}</div><a class="maplink" href="${esc(p.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 View exact place on Google Maps ↗</a>${available(p)?'':'<div class="map-notice">Exact map pin is unavailable for this place. Use Google Maps link to verify the location.</div>'}`;
+// Standalone Web Mercator map. No external JavaScript or CSS library is required.
+const MAP_START={lat:37.5707,lng:126.9955,zoom:14};
+let view={...MAP_START};
+const TILE=256, mapEl=byId('map');
+function merc(lat,lng,z){const n=TILE*Math.pow(2,z),safe=Math.max(-85.05112878,Math.min(85.05112878,lat));return {x:(lng+180)/360*n,y:(1-Math.log(Math.tan(safe*Math.PI/180)+1/Math.cos(safe*Math.PI/180))/Math.PI)/2*n}}
+function paintMap(){
+  const w=mapEl.clientWidth,h=mapEl.clientHeight;if(w<20||h<20)return;
+  const center=merc(view.lat,view.lng,view.zoom),originX=center.x-w/2,originY=center.y-h/2,n=Math.pow(2,view.zoom);
+  const loX=Math.floor(originX/TILE)-1,hiX=Math.floor((originX+w)/TILE)+1,loY=Math.floor(originY/TILE)-1,hiY=Math.floor((originY+h)/TILE)+1;
+  let tiles='<div class="map-grid"><div class="map-no-tiles">Map imagery needs an internet connection.<br>Restaurant details and Google Maps links remain available.</div>';
+  for(let x=loX;x<=hiX;x++)for(let y=loY;y<=hiY;y++){
+    if(y<0||y>=n)continue;
+    const xx=((x%n)+n)%n,left=Math.round(x*TILE-originX),top=Math.round(y*TILE-originY);
+    tiles+=`<img class="map-tile" alt="" loading="eager" draggable="false" src="https://tile.openstreetmap.org/${view.zoom}/${xx}/${y}.png" style="left:${left}px;top:${top}px" onerror="this.style.display='none'">`;
+  }
+  tiles+='</div>';
+  const shown=visible();
+  for(const p of shown){if(!available(p))continue;const coord=merc(p.lat,p.lng,view.zoom),x=coord.x-originX,y=coord.y-originY;
+    if(x < -50||x > w+50||y < -50||y > h+70)continue;
+    tiles+=`<button type="button" class="map-pin ${p.id===current?'active':''}" data-pin="${esc(p.id)}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" title="${esc(p.name)}" aria-label="Show ${esc(p.name)}">${esc(p.emoji)}</button>`;
+  }
+  mapEl.innerHTML=tiles;
+  mapEl.querySelectorAll('[data-pin]').forEach(b=>b.addEventListener('click',()=>showPlace(b.dataset.pin)));
+}
+function showPlace(id){const p=places.find(v=>v.id===id);if(!p)return;current=p.id;
+if(available(p)){view={lat:p.lat,lng:p.lng,zoom:16}}else{view={...MAP_START}}
+byId('details').innerHTML=`<div class="kind">${esc(p.category)} · ${esc(p.area)}, ${esc(p.city)}</div><h3>${esc(p.emoji)} ${esc(p.name)}</h3><p class="description">${esc(p.description)}</p><div class="factgrid"><div class="fact"><b>🍽️ Signature dishes</b><span>${esc(p.menu)}</span></div><div class="fact"><b>💰 Typical price range</b><span>${esc(p.price)}</span></div></div><div class="address"><b>Address:</b> ${esc(p.address)}</div><a class="maplink" href="${esc(p.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Open original place in Google Maps ↗</a>${available(p)?'':'<div class="map-notice">This listing has no verified map coordinates, so its pin is not shown. Open the original Google Maps place link to check the exact location.</div>'}`;
 renderList();
 }
-function renderList(){let shown=visible();byId('count').textContent=`${shown.length} place${shown.length===1?'':'s'}`;
+function renderList(){const shown=visible();byId('count').textContent=`${shown.length} place${shown.length===1?'':'s'}`;
 byId('entries').innerHTML=shown.length?shown.map(p=>`<button class="entry ${p.id===current?'active':''}" type="button" data-id="${esc(p.id)}"><span class="emoji">${esc(p.emoji)}</span><span class="entry-content"><div class="entry-title">${esc(p.name)}</div><div class="entry-meta">${esc(p.category)} · ${esc(p.menu)}</div><div class="entry-price">${esc(p.price)}</div></span></button>`).join(''):'<div class="empty">No matching restaurants found.</div>';
 byId('entries').querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>showPlace(b.dataset.id)));
-if(map)for(const p of places)if(markers[p.id]){if(shown.some(s=>s.id===p.id))markers[p.id].addTo(map);else map.removeLayer(markers[p.id]);}
+paintMap();
 }
-if(map)for(const p of places)if(available(p)){const marker=L.marker([p.lat,p.lng],{icon:iconFor(p),title:p.name}).addTo(map);marker.on('click',()=>showPlace(p.id));marker.bindTooltip(p.name,{direction:'top'});markers[p.id]=marker;}
 byId('search').addEventListener('input',e=>{term=e.target.value.trim().toLowerCase();renderList()});
 document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.classList.toggle('active',x===b));renderList()}));
+byId('zoomIn').addEventListener('click',()=>{view.zoom=Math.min(18,view.zoom+1);paintMap()});
+byId('zoomOut').addEventListener('click',()=>{view.zoom=Math.max(11,view.zoom-1);paintMap()});
+byId('resetMap').addEventListener('click',()=>{view={...MAP_START};paintMap()});
 byId('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);byId('share').textContent='✓ Link copied'}catch(e){window.prompt('Copy this link:',location.href)}});
 showPlace(current);
-// Leaflet must measure its parent after the responsive grid is laid out; otherwise most map tiles stay blank.
-if(map){const resize=()=>map.invalidateSize({pan:false,debounceMoveend:true});requestAnimationFrame(()=>requestAnimationFrame(resize));window.addEventListener('load',resize);window.addEventListener('resize',resize);
-if('ResizeObserver'in window){const ro=new ResizeObserver(resize);ro.observe(document.querySelector('.map-frame'));}}
+window.addEventListener('resize',paintMap);
+if(window.ResizeObserver){new ResizeObserver(paintMap).observe(mapEl)}
 </script></body></html>

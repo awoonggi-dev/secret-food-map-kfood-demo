@@ -1,17 +1,7 @@
-# Secret Food Map – Seoul K-Food Demo v3
+# Secret Food Map — K-Food Seoul Demo v4
 
-This is a PUBLIC, read-only demo, independent of the paid source code package. No Google Maps API key, Firebase project, or private information is used.
+This version completely removes Leaflet and its external CSS/JS dependencies to avoid the broken map layout in v2/v3. It uses a small, self-contained map renderer and OSM map tile images. No Firebase, API key or build is required.
 
-## Update existing GitHub repository
-1. Extract the ZIP.
-2. Go to `awoonggi-dev/secret-food-map-kfood-demo` on GitHub.
-3. Click **Add file → Upload files**.
-4. Upload `index.html`, `places.json`, and `README_DEPLOY.md`, replacing the existing files; commit.
-5. Vercel should deploy automatically if connected. Hard refresh Ctrl+Shift+R.
+Upload `index.html` and `places.json` to the root of the existing GitHub repository; commit changes. Vercel will deploy automatically. Hard-refresh with Ctrl+Shift+R after deployment.
 
-## Notes
-- Four pins derive from map-location Plus Codes in the provided links. These are not independently field-verified.
-- One restaurant, Doenjang gwa Yesul, has no confirmed coordinates; its list/detail/link work but there is no invented map pin.
-- Menu and price data are based on the user's list and may change.
-- The public demo does not promise private access or invite-only sharing.
-- External map tiles and Leaflet are loaded from OpenStreetMap and unpkg.
+Four original venue links include Plus Codes from which coordinates were decoded. One (Doenjang gwa Yesul) has no verified coordinate and is deliberately not pinned; use its Google Maps place link. Menu/prices are from the user input and might change. The public demo is read-only and is not access-controlled.
