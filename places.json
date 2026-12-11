@@ -1,0 +1,72 @@
+[
+  {
+    "id": "KR-001",
+    "type": "restaurant",
+    "name": "Doenjang gwa Yesul",
+    "city": "Seoul",
+    "area": "Jongno-gu",
+    "category": "Korean Cuisine",
+    "address": "20 Samil-daero 15-gil, Jongno-gu, Seoul, South Korea",
+    "mapsUrl": "https://www.google.com/maps/place/%EB%90%9C%EC%9E%A5%EC%98%88%EC%88%A0%EA%B3%BC%EC%88%A0/data=!4m2!3m1!1s0x357ca2e61ecf57d3:0x97d5298489a97d70?sa=X&ved=1t:242&ictx=111",
+    "description": "Traditional doenjang (soybean paste) set meals in central Seoul.",
+    "menu": "Doenjang set meal",
+    "price": "₩10,000–20,000",
+    "emoji": "🍚"
+  },
+  {
+    "id": "KR-002",
+    "type": "restaurant",
+    "name": "Baekje Jeongyukjeom",
+    "city": "Seoul",
+    "area": "Jongno-gu",
+    "category": "Korean BBQ",
+    "address": "34 Jong-ro 35-gil, Jongno-gu, Seoul, South Korea",
+    "mapsUrl": "https://www.google.com/maps/place/%EB%B0%B1%EC%A0%9C%EC%A0%95%EC%9C%A1%EC%A0%90/data=!4m8!1m2!2m1!1z67Cx7KCc7KCV7Jyh7KCQ!3m4!1s0x357ca324487b482b:0x33bad72b59c74c82!15sCg_rsLHsoJzsoJXsnKHsoJBaEiIQ67Cx7KCcIOygleycoeygkJIBEWtvcmVhbl9yZXN0YXVyYW504AEA!16s%2Fg%2F1tj87cgj!20s8Q99H2F3%2B2GX?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
+    "description": "Korean beef restaurant known for fresh beef and yukhoe (Korean beef tartare).",
+    "menu": "Beef, Yukhoe (Korean beef tartare)",
+    "price": "₩10,000–50,000",
+    "emoji": "🥩"
+  },
+  {
+    "id": "KR-003",
+    "type": "restaurant",
+    "name": "Donghaeru (Jongno)",
+    "city": "Seoul",
+    "area": "Jongno-gu",
+    "category": "Korean-Chinese",
+    "address": "18 Jong-ro 26-gil, Jongno-gu, Seoul, South Korea",
+    "mapsUrl": "https://www.google.com/maps/place/%EB%8F%99%ED%95%B4%EB%A3%A8/data=!3m1!4b1!4m4!3m3!1s0x357ca2e0792d995d:0xe9ee971aabfe251!16s%2Fg%2F1vfw9sbm!20s8Q98HX9V%2BRW4?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
+    "description": "A Jongno Chinese-Korean restaurant serving familiar noodle and sweet-and-sour pork dishes.",
+    "menu": "Jajangmyeon, Jjamppong, Tangsuyuk",
+    "price": "₩10,000–20,000",
+    "emoji": "🥢"
+  },
+  {
+    "id": "KR-004",
+    "type": "restaurant",
+    "name": "Jongga Mandu",
+    "city": "Seoul",
+    "area": "Jongno-gu",
+    "category": "Korean Cuisine",
+    "address": "88 Supyo-ro, Jongno-gu, Seoul, South Korea",
+    "mapsUrl": "https://www.google.com/maps/place/%EC%A2%85%EA%B0%80%EB%A7%8C%EB%91%90/data=!3m1!4b1!4m4!3m3!1s0x357ca31908d76a5f:0xa70af9773b14dae6!16s%2Fg%2F11fq8yjd66!20s8Q98HX9Q%2BHVG?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
+    "description": "A Korean restaurant specializing in handmade dumplings and hearty dumpling hot pot.",
+    "menu": "Mandu Jeongol (dumpling hot pot), Handmade Mandu",
+    "price": "₩10,000–20,000",
+    "emoji": "🥟"
+  },
+  {
+    "id": "KR-005",
+    "type": "restaurant",
+    "name": "Jongno Suwonseong",
+    "city": "Seoul",
+    "area": "Jongno-gu",
+    "category": "Korean BBQ",
+    "address": "3 Donui-dong, Jongno-gu, Seoul, South Korea",
+    "mapsUrl": "https://www.google.com/maps/place/%EC%A2%85%EB%A1%9C%EC%88%98%EC%9B%90%EC%84%B1/data=!3m1!4b1!4m4!3m3!1s0x357ca2ddcd0c6f99:0x1fc90ec029a5d622!16s%2Fg%2F11d_8dmp4w!20s8Q98HXFR%2B792?entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D",
+    "description": "A Jongno Korean barbecue restaurant specializing in pork galbi.",
+    "menu": "Pork Galbi (marinated pork ribs)",
+    "price": "₩10,000–50,000",
+    "emoji": "🍖"
+  }
+]
