@@ -11,7 +11,8 @@
     "description": "Traditional doenjang (soybean paste) set meals in central Seoul.",
     "menu": "Doenjang set meal",
     "price": "₩10,000–20,000",
-    "emoji": "🍚"
+    "emoji": "🍚",
+    "locationSource": "Address lookup on map load (not pre-verified)"
   },
   {
     "id": "KR-002",
@@ -25,7 +26,11 @@
     "description": "Korean beef restaurant known for fresh beef and yukhoe (Korean beef tartare).",
     "menu": "Beef, Yukhoe (Korean beef tartare)",
     "price": "₩10,000–50,000",
-    "emoji": "🥩"
+    "emoji": "🥩",
+    "plusCode": "8Q99H2F3+2GX",
+    "lat": 37.5726437,
+    "lng": 127.0038906,
+    "locationSource": "Google Maps Plus Code in supplied link"
   },
   {
     "id": "KR-003",
@@ -39,7 +44,11 @@
     "description": "A Jongno Chinese-Korean restaurant serving familiar noodle and sweet-and-sour pork dishes.",
     "menu": "Jajangmyeon, Jjamppong, Tangsuyuk",
     "price": "₩10,000–20,000",
-    "emoji": "🥢"
+    "emoji": "🥢",
+    "plusCode": "8Q98HX9V+RW4",
+    "lat": 37.5695437,
+    "lng": 126.9948594,
+    "locationSource": "Google Maps Plus Code in supplied link"
   },
   {
     "id": "KR-004",
@@ -53,7 +62,11 @@
     "description": "A Korean restaurant specializing in handmade dumplings and hearty dumpling hot pot.",
     "menu": "Mandu Jeongol (dumpling hot pot), Handmade Mandu",
     "price": "₩10,000–20,000",
-    "emoji": "🥟"
+    "emoji": "🥟",
+    "plusCode": "8Q98HX9Q+HVG",
+    "lat": 37.5689687,
+    "lng": 126.9897344,
+    "locationSource": "Google Maps Plus Code in supplied link"
   },
   {
     "id": "KR-005",
@@ -67,6 +80,10 @@
     "description": "A Jongno Korean barbecue restaurant specializing in pork galbi.",
     "menu": "Pork Galbi (marinated pork ribs)",
     "price": "₩10,000–50,000",
-    "emoji": "🍖"
+    "emoji": "🍖",
+    "plusCode": "8Q98HXFR+792",
+    "lat": 37.5731687,
+    "lng": 126.9909219,
+    "locationSource": "Google Maps Plus Code in supplied link"
   }
 ]
