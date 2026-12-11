@@ -1,6 +1,1 @@
-### Try the Live K-Food Demo 🇰🇷
-Explore five real food spots in Jongno, Seoul, before purchasing. Search by cuisine, discover signature dishes, and open each restaurant on Google Maps.
-
-▶ LIVE DEMO: [ADD YOUR VERCEL URL HERE]
-
-This is a read-only showcase of the Secret Food Map concept. The paid download is a self-hosted source-code template with Google Maps and Firebase configuration. Public link sharing is not invitation-only/private access.
+Try the interactive K-Food demo: [PASTE YOUR VERCEL URL HERE]\nPublic read-only preview. The purchased template uses your own Google Maps and Firebase accounts.\n
